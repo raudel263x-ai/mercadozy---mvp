@@ -1,0 +1,17 @@
+﻿// ... modelo User existente ...
+
+model Product {
+  id             String    @id @default(uuid())
+  creator_id     String
+  creator        User      @relation(fields: [creator_id], references: [id], onDelete: Cascade)
+  title          String
+  description    String
+  price_usd      Float?
+  price_usdt     Float?
+  file_url       String    // URL del archivo en Cloudinary
+  cover_image_url String?
+  category       String    // 'software', '3d', 'ai', 'experiment', 'hybrid'
+  tags           String[]  // Ej: ["script", "IA", "automatización"]
+  is_active      Boolean   @default(true)
+  created_at     DateTime  @default(now())
+}
